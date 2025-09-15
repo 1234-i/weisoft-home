@@ -5,6 +5,11 @@ import React from "react";
 const HeaderLinks = () => {
   const links = siteConfig.headerLinks;
 
+  // 如果没有链接，返回空的 div
+  if (!links || links.length === 0) {
+    return <div className="flex flex-row items-center gap-6"></div>;
+  }
+
   return (
     <div className="flex flex-row items-center gap-6">
       {links.map((link, index) => (

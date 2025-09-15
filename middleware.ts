@@ -1,17 +1,25 @@
-import { locales } from "./lib/i18n";
+import { defaultLocale, locales } from "./lib/i18n";
 
 import { NextRequest } from "next/server";
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // 检查是否已经有语言前缀
   const isExit = locales.some(
     (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
   );
 
   if (isExit) return;
 
-  request.nextUrl.pathname = `/`;
+  // 如果是根路径，重定向到默认语言
+  if (pathname === '/') {
+    request.nextUrl.pathname = `/${defaultLocale}`;
+    return Response.redirect(request.nextUrl);
+  }
+
+  // 其他路径也重定向到默认语言
+  request.nextUrl.pathname = `/${defaultLocale}${pathname}`;
   return Response.redirect(request.nextUrl);
 }
 

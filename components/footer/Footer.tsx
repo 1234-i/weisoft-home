@@ -1,4 +1,3 @@
-import Badges from "@/components/footer/Badges";
 import FooterLinks from "@/components/footer/FooterLinks";
 import FooterProducts from "@/components/footer/FooterProducts";
 import LangLinks from "@/components/footer/LangLinks";
@@ -22,9 +21,11 @@ const Footer = () => {
             {authors[0].name}
           </Link>{" "}
           <div>All rights reserved.</div>
-        </div>
-        <div>
-          <Badges />
+          <div className="text-gray-600 text-xs">
+            <Link href="/admin" className="hover:text-gray-500 transition-colors">
+              •
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

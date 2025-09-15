@@ -1,47 +1,76 @@
 {
+  "CompanyName": "Shanghai Weisoft AI Technology Co., Ltd.",
+  "Navigation": {
+    "Features": "Features",
+    "Pricing": "Solutions",
+    "Testimonials": "Testimonials",
+    "FAQ": "FAQ"
+  },
   "Hero": {
-    "title1": "Ship",
-    "title2": "Landing Page",
-    "title3": "Fast",
-    "description": "A free, open-source, and powerful landing page boilerplate, ideal for various projects, enabling you to create a landing page in under an hour."
+    "title1": "Focus on",
+    "title2": "Artificial Intelligence",
+    "title3": "Technology Innovation",
+    "description": "Shanghai Weisoft AI Technology Co., Ltd. is a technology company focused on artificial intelligence services, providing comprehensive AI solutions for enterprises."
   },
   "SocialProof": {
-    "maker": "makers ship fast"
+    "maker": "serving enterprise clients"
   },
   "Showcase": {
-    "title": "Showcase",
-    "description": "Join 1000+ Makers Boosting Conversions with Our Landing Page Boilerplate"
+    "title": "Client Cases",
+    "description": "Partnering with renowned enterprises to provide professional AI solutions"
+  },
+  "EnterpriseShowcase": {
+    "title": "Trusted by Leading Enterprises",
+    "description": "Global technology leaders, AI companies, internet giants, and financial institutions choose our solutions to drive innovation and development in artificial intelligence",
+    "stats": {
+      "companies": "Clients",
+      "partners": "Partners",
+      "fortune500": "Fortune 500 Companies"
+    }
   },
   "Feature": {
-    "title": "Features"
+    "title": "Weisoft AI Platform Application Scenarios"
+  },
+  "Products": {
+    "title": "Products",
+    "description": "Based on advanced artificial intelligence technology, providing comprehensive intelligent solutions for enterprises"
   },
   "Pricing": {
-    "title": "Pricing",
-    "title2": "Get unlimited access.",
-    "description": "The page you are currently viewing is an open-source, free boilerplate.",
-    "doYouLike": "Do you like this landing page boilerplate?",
-    "follow": "Follow my Twitter."
+    "title": "Weisoft Vertical Solutions",
+    "title2": "Professional AI Services",
+    "description": "We provide customized AI solutions for different industries.",
+    "doYouLike": "Want to learn about our products?",
+    "follow": "Book Demo"
   },
   "Testimonials": {
-    "title": "Testimonials",
-    "description1": "If you use this landing page template and recommend it on your Twitter,",
-    "description2": "please let me know",
-    "description3": ". I will display your tweet and recommendation here."
+    "title": "Client Reviews",
+    "description1": "We are committed to providing high-quality AI solutions for our clients,",
+    "description2": "client recognition",
+    "description3": "is the driving force for our continuous progress."
   },
   "FAQ": {
     "title": "FAQs",
-    "description": "Here are some of the most frequently asked questions."
+    "description": "Here are some frequently asked questions about our products and services."
   },
   "CTA": {
-    "title": "Build Your Landing Page Now",
-    "description1": "Build",
-    "description2": "your landing page,",
-    "description3": "show",
-    "description4": "your product, and",
-    "description5": "start earning",
+    "title": "Start Your AI Intelligence Journey",
+    "description1": "Learn about",
+    "description2": "our products,",
+    "description3": "experience",
+    "description4": "the power of AI technology,",
+    "description5": "improve efficiency",
     "description6": "!"
   },
   "CTAButton": {
-    "title": "Get Source Code"
+    "title": "Book Demo"
+  },
+  "LearnMoreButton": {
+    "title": "Get Product Details"
+  },
+  "Contact": {
+    "phone": "Phone",
+    "email": "Email",
+    "address": "Address",
+    "qq": "QQ"
   }
 }

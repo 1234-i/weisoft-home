@@ -22,7 +22,7 @@ const Testimonials = ({ id, locale }: { id: string; locale: any }) => {
           {/* Don't take our word for it. Here's what they have to say. */}
           {locale.description1}{" "}
           <Link
-            href={siteConfig.authors[0].twitter as string}
+            href={siteConfig.authors[0].twitter || siteConfig.authors[0].url}
             target="_blank"
             rel="noopener noreferrer nofollow"
             className="text-primary underline"

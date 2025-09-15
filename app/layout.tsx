@@ -1,9 +1,9 @@
 import BaiDuAnalytics from "@/app/BaiDuAnalytics";
 import GoogleAnalytics from "@/app/GoogleAnalytics";
-import { TailwindIndicator } from "@/components/TailwindIndicator";
-import { ThemeProvider } from "@/components/ThemeProvider";
 import Footer from "@/components/footer/Footer";
 import Header from "@/components/header/Header";
+import ParticlesBackground from "@/components/ParticlesBackground";
+import { TailwindIndicator } from "@/components/TailwindIndicator";
 import { siteConfig } from "@/config/site";
 import { defaultLocale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -11,12 +11,11 @@ import "@/styles/globals.css";
 import "@/styles/loading.css";
 import { Analytics } from "@vercel/analytics/react";
 import { Viewport } from "next";
-import { Inter as FontSans } from "next/font/google";
-
-export const fontSans = FontSans({
-  subsets: ["latin"],
+// 使用系统字体避免网络依赖
+export const fontSans = {
   variable: "--font-sans",
-});
+  className: "font-sans",
+};
 
 export const metadata = {
   title: siteConfig.name,
@@ -45,21 +44,16 @@ export default async function RootLayout({
       <head />
       <body
         className={cn(
-          "min-h-screen bg-background font-sans antialiased",
+          "min-h-screen font-sans antialiased tech-dark-theme",
           fontSans.variable
         )}
       >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme={siteConfig.nextThemeColor}
-          enableSystem
-        >
-          <Header />
-          <main className="flex flex-col items-center py-6">{children}</main>
-          <Footer />
-          <Analytics />
-          <TailwindIndicator />
-        </ThemeProvider>
+        <ParticlesBackground />
+        <Header />
+        <main className="flex flex-col items-center py-6">{children}</main>
+        <Footer />
+        <Analytics />
+        <TailwindIndicator />
         {process.env.NODE_ENV === "development" ? (
           <></>
         ) : (

@@ -1,47 +1,76 @@
 {
+  "CompanyName": "上海未软人工智能科技有限公司",
+  "Navigation": {
+    "Features": "应用场景",
+    "Pricing": "解决方案",
+    "Testimonials": "产品案例",
+    "FAQ": "常见问题"
+  },
   "Hero": {
-    "title1": "快速构建",
-    "title2": "落地页",
-    "title3": "",
-    "description": "一个免费、开源且强大的落地页模板，适用于各种项目，让你在一个小时内搭建落地页。"
+    "title1": "专注",
+    "title2": "人工智能",
+    "title3": "科技创新",
+    "description": "上海未软人工智能科技有限公司，专注服务于人工智能领域的科技公司，为企业提供全方位的AI解决方案。"
   },
   "SocialProof": {
-    "maker": "制作者快速开发"
+    "maker": "服务企业客户"
   },
   "Showcase": {
-    "title": "Showcase",
-    "description": "与1000+创作者一起，使用我们的落地页模板提升转化率"
+    "title": "客户案例",
+    "description": "与知名企业合作，提供专业的AI解决方案"
+  },
+  "EnterpriseShowcase": {
+    "title": "信赖我们的企业客户",
+    "description": "全球领先的科技公司、AI企业、互联网巨头和金融机构都选择我们的解决方案，共同推动人工智能技术的创新与发展",
+    "stats": {
+      "companies": "服务客户",
+      "partners": "合作伙伴",
+      "fortune500": "世界500强企业"
+    }
   },
   "Feature": {
-    "title": "Feature"
+    "title": "未软AI中台的应用场景"
+  },
+  "Products": {
+    "title": "产品中心",
+    "description": "基于先进的人工智能技术，为企业提供全方位的智能化解决方案"
   },
   "Pricing": {
-    "title": "定价",
-    "title2": "拥有无限访问权限",
-    "description": "你当前查看的页面是一个开源的、免费的模板。",
-    "doYouLike": "你喜欢这个落地页模板吗？",
-    "follow": "关注我的推特。"
+    "title": "未软垂类解决方案",
+    "title2": "专业的AI服务",
+    "description": "我们为不同行业提供定制化的AI解决方案。",
+    "doYouLike": "需要了解我们的产品吗？",
+    "follow": "预约演示"
   },
   "Testimonials": {
-    "title": "Testimonials",
-    "description1": "如果你使用这个落地页模板并在推特上推荐了，",
-    "description2": "请告诉我",
-    "description3": "，我会在这里展示你的推文和推荐。"
+    "title": "客户评价",
+    "description1": "我们致力于为客户提供优质的AI解决方案，",
+    "description2": "获得客户认可",
+    "description3": "是我们持续前进的动力。"
   },
   "FAQ": {
-    "title": "FAQs",
-    "description": "这里有一些最常见的问题。"
+    "title": "常见问题",
+    "description": "这里有一些关于我们产品和服务的常见问题。"
   },
   "CTA": {
-    "title": "立即构建你的落地页",
-    "description1": "构建",
-    "description2": "你的落地页，",
-    "description3": "展示",
-    "description4": "你的产品，并开始",
-    "description5": "赚取收入",
+    "title": "开启AI智能化之旅",
+    "description1": "了解",
+    "description2": "我们的产品，",
+    "description3": "体验",
+    "description4": "AI技术的强大，",
+    "description5": "提升效率",
     "description6": "！"
   },
   "CTAButton": {
-    "title": "获取源码"
+    "title": "预约演示"
+  },
+  "LearnMoreButton": {
+    "title": "获取产品详情"
+  },
+  "Contact": {
+    "phone": "电话",
+    "email": "邮箱",
+    "address": "地址",
+    "qq": "QQ"
   }
 }

@@ -18,6 +18,13 @@ export type ThemeColor = {
   media: string
   color: string
 }
+export type ContactInfo = {
+  phone: string
+  qq: string
+  email: string
+  address: string
+}
+
 export type SiteConfig = {
   name: string
   description: string
@@ -33,6 +40,7 @@ export type SiteConfig = {
   metadataBase: URL | string
   themeColors?: string | ThemeColor[]
   nextThemeColor?: string
+  contact?: ContactInfo
   icons: {
     icon: string
     shortcut?: string

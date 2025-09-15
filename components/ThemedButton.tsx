@@ -18,8 +18,12 @@ export function ThemedButton() {
   }
 
   return (
-    <div onClick={() => setTheme(theme === "light" ? "dark" : "light")}>
+    <button
+      onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+      className="p-2 rounded-lg tech-card border-blue-400/50 bg-gradient-to-r from-blue-500/10 to-purple-500/10 text-blue-400 hover:border-blue-400 hover:text-blue-300 transition-all duration-300 hover:scale-110"
+      aria-label="Toggle theme"
+    >
       {theme === "light" ? <PhMoonFill /> : <PhSunBold />}
-    </div>
+    </button>
   );
 }

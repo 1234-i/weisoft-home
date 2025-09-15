@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视频封面提取测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #1a1a1a;
+            color: white;
+        }
+        .test-container {
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            background: #333;
+            border: 1px solid #555;
+            color: white;
+            border-radius: 5px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        button:disabled {
+            background: #666;
+            cursor: not-allowed;
+        }
+        .result {
+            margin: 20px 0;
+            padding: 15px;
+            background: #333;
+            border-radius: 5px;
+        }
+        .thumbnail {
+            max-width: 100%;
+            height: auto;
+            border: 2px solid #555;
+            border-radius: 5px;
+        }
+        .error {
+            color: #ff6b6b;
+        }
+        .success {
+            color: #51cf66;
+        }
+    </style>
+</head>
+<body>
+    <h1>视频封面提取测试</h1>
+    
+    <div class="test-container">
+        <h2>测试视频链接</h2>
+        <input type="url" id="videoUrl" placeholder="输入视频URL" 
+               value="https://weisoft-video.oss-cn-shanghai.aliyuncs.com/AI-ppt.mp4">
+        <br>
+        <button onclick="testExtraction()" id="extractBtn">提取封面</button>
+        <button onclick="testWithoutCors()" id="noCorsBtn">无跨域提取</button>
+        <button onclick="clearResult()">清除结果</button>
+    </div>
+
+    <div id="result" class="result" style="display: none;">
+        <h3>提取结果</h3>
+        <div id="resultContent"></div>
+    </div>
+
+    <script>
+        // 视频封面提取函数（简化版）
+        async function extractVideoThumbnail(videoUrl, allowCrossOrigin = true) {
+            return new Promise((resolve) => {
+                try {
+                    const video = document.createElement('video');
+                    if (allowCrossOrigin) {
+                        video.crossOrigin = 'anonymous';
+                    }
+                    video.muted = true;
+                    video.playsInline = true;
+                    video.preload = 'metadata';
+
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+
+                    const timeout = setTimeout(() => {
+                        resolve({
+                            success: false,
+                            error: 'Timeout: Video loading took too long'
+                        });
+                    }, 15000);
+
+                    video.addEventListener('loadedmetadata', () => {
+                        canvas.width = video.videoWidth;
+                        canvas.height = video.videoHeight;
+                    });
+
+                    video.addEventListener('seeked', () => {
+                        try {
+                            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                            const thumbnail = canvas.toDataURL('image/jpeg', 0.8);
+                            clearTimeout(timeout);
+                            resolve({
+                                success: true,
+                                thumbnail: thumbnail
+                            });
+                        } catch (error) {
+                            clearTimeout(timeout);
+                            resolve({
+                                success: false,
+                                error: `Canvas error: ${error.message}`
+                            });
+                        }
+                    });
+
+                    video.addEventListener('error', (e) => {
+                        clearTimeout(timeout);
+                        const errorMsg = video.error ? 
+                            `Video error code: ${video.error.code}` : 
+                            'Unknown video error';
+                        resolve({
+                            success: false,
+                            error: `Failed to load video: ${errorMsg}`
+                        });
+                    });
+
+                    video.src = videoUrl;
+                    video.currentTime = 1;
+                } catch (error) {
+                    resolve({
+                        success: false,
+                        error: `Exception: ${error.message}`
+                    });
+                }
+            });
+        }
+
+        async function testExtraction() {
+            const videoUrl = document.getElementById('videoUrl').value;
+            const extractBtn = document.getElementById('extractBtn');
+            const resultDiv = document.getElementById('result');
+            const resultContent = document.getElementById('resultContent');
+
+            if (!videoUrl) {
+                alert('请输入视频URL');
+                return;
+            }
+
+            extractBtn.disabled = true;
+            extractBtn.textContent = '提取中...';
+            resultDiv.style.display = 'block';
+            resultContent.innerHTML = '<p>正在提取视频封面，请稍候...</p>';
+
+            try {
+                const result = await extractVideoThumbnail(videoUrl, true);
+                
+                if (result.success) {
+                    resultContent.innerHTML = `
+                        <p class="success">✅ 封面提取成功！</p>
+                        <p>视频URL: ${videoUrl}</p>
+                        <img src="${result.thumbnail}" alt="视频封面" class="thumbnail">
+                        <p>封面大小: ${Math.round(result.thumbnail.length / 1024)} KB</p>
+                    `;
+                } else {
+                    resultContent.innerHTML = `
+                        <p class="error">❌ 封面提取失败</p>
+                        <p>错误信息: ${result.error}</p>
+                        <p>视频URL: ${videoUrl}</p>
+                    `;
+                }
+            } catch (error) {
+                resultContent.innerHTML = `
+                    <p class="error">❌ 提取过程异常</p>
+                    <p>错误信息: ${error.message}</p>
+                `;
+            }
+
+            extractBtn.disabled = false;
+            extractBtn.textContent = '提取封面';
+        }
+
+        async function testWithoutCors() {
+            const videoUrl = document.getElementById('videoUrl').value;
+            const noCorsBtn = document.getElementById('noCorsBtn');
+            const resultDiv = document.getElementById('result');
+            const resultContent = document.getElementById('resultContent');
+
+            if (!videoUrl) {
+                alert('请输入视频URL');
+                return;
+            }
+
+            noCorsBtn.disabled = true;
+            noCorsBtn.textContent = '提取中...';
+            resultDiv.style.display = 'block';
+            resultContent.innerHTML = '<p>正在提取视频封面（无跨域模式），请稍候...</p>';
+
+            try {
+                const result = await extractVideoThumbnail(videoUrl, false);
+                
+                if (result.success) {
+                    resultContent.innerHTML = `
+                        <p class="success">✅ 封面提取成功（无跨域模式）！</p>
+                        <p>视频URL: ${videoUrl}</p>
+                        <img src="${result.thumbnail}" alt="视频封面" class="thumbnail">
+                        <p>封面大小: ${Math.round(result.thumbnail.length / 1024)} KB</p>
+                    `;
+                } else {
+                    resultContent.innerHTML = `
+                        <p class="error">❌ 封面提取失败（无跨域模式）</p>
+                        <p>错误信息: ${result.error}</p>
+                        <p>视频URL: ${videoUrl}</p>
+                    `;
+                }
+            } catch (error) {
+                resultContent.innerHTML = `
+                    <p class="error">❌ 提取过程异常</p>
+                    <p>错误信息: ${error.message}</p>
+                `;
+            }
+
+            noCorsBtn.disabled = false;
+            noCorsBtn.textContent = '无跨域提取';
+        }
+
+        function clearResult() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'none';
+        }
+    </script>
+</body>
+</html>

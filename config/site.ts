@@ -1,27 +1,22 @@
 import { SiteConfig } from "@/types/siteConfig";
-import { BsGithub, BsTwitterX, BsWechat } from "react-icons/bs";
-import { MdEmail } from "react-icons/md";
-import { SiBuymeacoffee, SiJuejin } from "react-icons/si";
-
-const OPEN_SOURCE_URL = 'https://github.com/weijunext/landing-page-boilerplate'
+import { MdEmail, MdLocationOn, MdPhone } from "react-icons/md";
 
 const baseSiteConfig = {
-  name: "Landing page boilerplate",
+  name: "上海未软人工智能科技有限公司",
   description:
-    "A free, open-source, and powerful landing page boilerplate, ideal for various projects, enabling you to create a landing page in under an hour.",
-  url: "https://landingpage.weijunext.com",
-  ogImage: "https://landingpage.weijunext.com/og.png",
+    "专注服务于人工智能领域的科技公司，团队源于专业的AI知识咨询公司，60%成员拥有硕士及以上学历，80%人员从事产品、技术、研发工作。",
+  url: "https://weisoft.ai",
+  ogImage: "https://weisoft.ai/og.png",
   metadataBase: '/',
-  keywords: ["landing page boilerplate", "landing page template", "awesome landing page", "next.js landing page"],
+  keywords: ["人工智能", "AI解决方案", "知识中台", "智能招聘", "AI短视频", "AI PPT", "上海未软"],
   authors: [
     {
-      name: "weijunext",
-      url: "https://weijunext.com",
-      twitter: 'https://twitter.com/weijunext',
+      name: "上海未软人工智能科技有限公司",
+      url: "https://weisoft.ai",
     }
   ],
-  creator: '@weijunext',
-  openSourceURL: 'https://github.com/weijunext/landing-page-boilerplate',
+  creator: '@weisoft',
+  openSourceURL: '/products',
   themeColors: [
     { media: '(prefers-color-scheme: light)', color: 'white' },
     { media: '(prefers-color-scheme: dark)', color: 'black' },
@@ -33,25 +28,26 @@ const baseSiteConfig = {
     apple: "/logo.png",
   },
   headerLinks: [
-    { name: 'repo', href: OPEN_SOURCE_URL, icon: BsGithub },
-    { name: 'twitter', href: "https://twitter.com/weijunext", icon: BsTwitterX },
-    { name: 'buyMeCoffee', href: "https://www.buymeacoffee.com/weijunext", icon: SiBuymeacoffee }
+    // 企业网站暂时不需要外部链接
   ],
   footerLinks: [
-    { name: 'email', href: "mailto:weijunext@gmail.com", icon: MdEmail },
-    { name: 'twitter', href: "https://twitter.com/weijunext", icon: BsTwitterX },
-    { name: 'github', href: "https://github.com/weijunext/", icon: BsGithub },
-    { name: 'buyMeCoffee', href: "https://www.buymeacoffee.com/weijunext", icon: SiBuymeacoffee },
-    { name: 'juejin', href: "https://juejin.cn/user/26044008768029", icon: SiJuejin },
-    { name: 'weChat', href: "https://weijunext.com/make-a-friend", icon: BsWechat }
+    { name: 'email', href: "mailto:280045739@qq.com", icon: MdEmail },
+    { name: 'phone', href: "tel:15202152986", icon: MdPhone },
+    { name: 'address', href: "https://maps.google.com/?q=上海市宝山区真陈路1000号1幢", icon: MdLocationOn },
   ],
   footerProducts: [
-    { url: 'https://nexty.dev/', name: 'SaaS Starter' },
-    { url: 'https://landingpage.weijunext.com/', name: 'Landing Page Boilerplate' },
-    { url: 'https://weijunext.com/', name: 'J实验室' },
-    { url: 'https://nextjscn.org/', name: 'Next.js 中文文档' },
-    { url: 'https://github.com/weijunext/indie-hacker-tools', name: 'Indie Hacker Tools' },
-  ]
+    { url: '/products', name: 'AI知识中台' },
+    { url: '/products', name: 'AI智能招聘解决方案' },
+    { url: '/products', name: 'AI短视频IP解决方案' },
+    { url: '/products', name: 'AI PPT解决方案' },
+  ],
+  // 企业联系信息
+  contact: {
+    phone: "15202152986",
+    qq: "280045739",
+    email: "280045739@qq.com",
+    address: "上海市宝山区真陈路1000号1幢"
+  }
 }
 
 export const siteConfig: SiteConfig = {

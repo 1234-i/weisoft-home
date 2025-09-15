@@ -8,20 +8,26 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import { CgClose } from "react-icons/cg";
-import { ThemedButton } from "../ThemedButton";
 
-const links = [
-  { label: "Features", href: "#Features" },
-  { label: "Pricing", href: "#Pricing" },
-  { label: "Testimonials", href: "#Testimonials" },
-  { label: "FAQ", href: "#FAQ" },
+// 直接导入翻译文件
+import enTranslations from "@/locales/en.json";
+import zhTranslations from "@/locales/zh.json";
+
+// 导航链接配置
+const navigationLinks = [
+  { key: "Features" as keyof typeof zhTranslations.Navigation, href: "#Features" },
+  { key: "Pricing" as keyof typeof zhTranslations.Navigation, href: "#solutions" },
+  { key: "Testimonials" as keyof typeof zhTranslations.Navigation, href: "#Testimonials" },
 ];
 
 const Header = () => {
   const params = useParams();
-  const lang = params.lang;
+  const lang = (params.lang as string) || 'zh'; // 默认为中文
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  // 获取翻译
+  const t = lang === 'zh' ? zhTranslations : enTranslations;
   return (
     <header className="py-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <nav className="relative z-50 flex justify-between items-center">
@@ -40,23 +46,23 @@ const Header = () => {
               width={32}
               height={32}
             />
-            <span className="text-gray-950 dark:text-gray-300 hidden md:block">
-              {siteConfig.name}
+            <span className="hidden md:block bg-gradient-to-r from-blue-400 via-purple-500 to-cyan-400 bg-clip-text text-transparent font-semibold animate-pulse">
+              {t.CompanyName}
             </span>
           </Link>
         </div>
 
         {/* Center section - Navigation */}
         <ul className="hidden md:flex items-center justify-center gap-6 flex-1">
-          {links.map((link) => (
-            <li key={link.label}>
+          {navigationLinks.map((link) => (
+            <li key={link.key}>
               <Link
-                href={`/${lang === "en" ? "" : lang}${link.href}`}
-                aria-label={link.label}
-                title={link.label}
-                className="tracking-wide transition-colors duration-200 font-normal"
+                href={lang === "en" || !lang ? link.href : `/${lang}${link.href}`}
+                aria-label={t.Navigation[link.key]}
+                title={t.Navigation[link.key]}
+                className="tracking-wide transition-colors duration-200 font-normal hover:text-blue-400"
               >
-                {link.label}
+                {t.Navigation[link.key]}
               </Link>
             </li>
           ))}
@@ -65,7 +71,6 @@ const Header = () => {
         {/* Right section */}
         <div className="hidden md:flex items-center justify-end gap-x-6 flex-1">
           <HeaderLinks />
-          <ThemedButton />
           <LangSwitcher />
         </div>
 
@@ -97,8 +102,8 @@ const Header = () => {
                         width={32}
                         height={32}
                       />
-                      <span className="ml-2 text-xl font-bold tracking-wide text-gray-950 dark:text-gray-300">
-                        {siteConfig.name}
+                      <span className="ml-2 text-xl font-bold tracking-wide text-gray-300">
+                        {t.CompanyName}
                       </span>
                     </Link>
                   </div>
@@ -115,16 +120,16 @@ const Header = () => {
                 </div>
                 <nav>
                   <ul className="space-y-4">
-                    {links.map((link) => (
-                      <li key={link.label}>
+                    {navigationLinks.map((link) => (
+                      <li key={link.key}>
                         <Link
-                          href={link.href}
-                          aria-label={link.label}
-                          title={link.label}
-                          className="font-medium tracking-wide transition-colors duration-200 hover:text-deep-purple-accent-400"
+                          href={lang === "en" || !lang ? link.href : `/${lang}${link.href}`}
+                          aria-label={t.Navigation[link.key]}
+                          title={t.Navigation[link.key]}
+                          className="font-medium tracking-wide transition-colors duration-200 hover:text-blue-400"
                           onClick={() => setIsMenuOpen(false)}
                         >
-                          {link.label}
+                          {t.Navigation[link.key]}
                         </Link>
                       </li>
                     ))}
@@ -134,7 +139,6 @@ const Header = () => {
                   <div className="flex items-center gap-x-5 justify-between">
                     <HeaderLinks />
                     <div className="flex items-center justify-end gap-x-5">
-                      <ThemedButton />
                       <LangSwitcher />
                     </div>
                   </div>
