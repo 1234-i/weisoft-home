@@ -91,12 +91,16 @@ push_image() {
 # 部署应用
 deploy_app() {
     log_info "开始部署应用..."
-    
+
     # 检查docker-compose文件
     if [ ! -f "docker-compose.yaml" ]; then
         log_error "docker-compose.yaml 文件不存在"
         exit 1
     fi
+
+    # 确保数据目录存在
+    log_info "确保数据目录存在..."
+    mkdir -p data
     
     # 停止现有容器
     log_info "停止现有容器..."
@@ -128,12 +132,16 @@ deploy_app() {
 # 生产环境部署
 deploy_prod() {
     log_info "开始生产环境部署..."
-    
+
     # 检查生产环境配置文件
     if [ ! -f "docker-compose.prod.yaml" ]; then
         log_error "docker-compose.prod.yaml 文件不存在"
         exit 1
     fi
+
+    # 确保数据目录存在
+    log_info "确保数据目录存在..."
+    mkdir -p data
     
     # 停止现有容器
     log_info "停止现有生产环境容器..."

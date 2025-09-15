@@ -49,7 +49,7 @@ docker buildx build \
   .
 
 # 推送到阿里云
-docker push registry.cn-shanghai.aliyuncs.com/weisoft/weisofthome:1.0.0
+docker push registry.cn-shanghai.aliyuncs.com/weisoft/weisofthome:1.0.1
 ```
 
 ## 部署环境
